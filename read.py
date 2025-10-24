@@ -21,11 +21,10 @@ def get_connection():
 def fetch_students():
     conn = get_connection()
     cur = conn.cursor()
-    cur.execute("SELECT * FROM students")
+    cur.execute("SELECT * FROM students ORDER BY id ASC")
     rows = cur.fetchall()
-    for row in rows:
-        print(row)
     cur.close()
     conn.close()
+    return rows
 
 # fetch_students()

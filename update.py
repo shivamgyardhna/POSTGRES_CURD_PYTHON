@@ -16,16 +16,17 @@ def get_db_connection():
         return None
 def get_connection():
     return get_db_connection()
-def update_student(student_id, name):
+def update_student(student_id, name, age, course):
     conn = get_connection()
     if conn is None:
         print("Failed to update student: No database connection.")
         return
     cur = conn.cursor()
-    cur.execute(
-        "UPDATE students SET name = %s WHERE id = %s",
-        (name, student_id)
-    )
+    cur.execute("""
+        UPDATE students
+        SET name = %s, age = %s, course = %s
+        WHERE id = %s
+    """, (name, age, course, student_id)) 
     conn.commit()
     print("✅ Student updated successfully")
     cur.close()

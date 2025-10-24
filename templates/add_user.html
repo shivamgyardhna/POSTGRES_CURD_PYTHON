@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student</title>
+    <style>
+        /* === General Styles === */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #FFF8F0; /* light tan background */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding-top: 50px;
+        }
+
+        h2 {
+            color: #8B4513; /* SaddleBrown */
+            margin-bottom: 25px;
+        }
+
+        /* === Form Styling === */
+        form {
+            background-color: #FFFFFF;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 360px;
+            border-top: 6px solid #D2691E; /* Chocolate */
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #A52A2A; /* Brown */
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            border-color: #FFA500; /* Orange */
+            box-shadow: 0 0 5px rgba(255,165,0,0.5);
+            outline: none;
+        }
+
+        /* === Button Styling === */
+        button {
+            background-color: #FFA500; /* Orange */
+            color: white;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #FF8C00; /* DarkOrange */
+            transform: scale(1.05);
+        }
+
+        /* === Link Styling === */
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #A52A2A; /* Brown */
+            font-weight: bold;
+        }
+
+        a:hover {
+            color: #D2691E; /* Chocolate */
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+    <h2>Add New Student</h2>
+    <form method="POST" action="{{ url_for('add_student') }}">
+        <label>Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Age:</label>
+        <input type="number" name="age" required>
+
+        <label>Course:</label>
+        <input type="text" name="course" required>
+
+        <button type="submit">Add Student</button>
+    </form>
+
+    <a href="{{ url_for('index') }}">⬅ Back to List</a>
+</body>
+</html>
